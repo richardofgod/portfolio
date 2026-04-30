@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mkhuseli Richard Mzondeki — Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: #f7f6f2;
+    color: #1a1a1a;
+    min-height: 100vh;
+  }
+
+  .page {
+    max-width: 860px;
+    margin: 0 auto;
+    background: #ffffff;
+    padding: 3rem 3.5rem;
+    min-height: 100vh;
+  }
+
+  .hero {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    padding-bottom: 2rem;
+    border-bottom: 1px solid #e8e6df;
+    margin-bottom: 1.75rem;
+  }
+
+  .hero-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 40px;
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.5px;
+    color: #111;
+  }
+
+  .hero-title {
+    font-size: 13px;
+    color: #888;
+    margin-top: 8px;
+    font-weight: 400;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+  }
+
+  .avatar {
+    width: 76px;
+    height: 76px;
+    border-radius: 50%;
+    background: #deeaf8;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: #185FA5;
+    flex-shrink: 0;
+  }
+
+  .contact-row {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    align-items: center;
+    margin-bottom: 2rem;
+    font-size: 13px;
+    color: #666;
+  }
+
+  .contact-row a { color: #185FA5; text-decoration: none; }
+  .sep { color: #ccc; }
+
+  .summary-block {
+    padding: 1.25rem 1.5rem;
+    background: #f7f6f2;
+    border-radius: 10px;
+    border-left: 3px solid #378ADD;
+    margin-bottom: 2.5rem;
+    font-size: 15px;
+    line-height: 1.8;
+    color: #444;
+  }
+
+  .section-label {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: #aaa;
+    margin-bottom: 1rem;
+  }
+
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-bottom: 2.5rem;
+  }
+
+  .project-card {
+    background: #fff;
+    border: 1px solid #e8e6df;
+    border-radius: 12px;
+    padding: 1.25rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .project-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+  }
+
+  .card-blue::before { background: #378ADD; }
+  .card-teal::before { background: #1D9E75; }
+  .card-coral::before { background: #D85A30; }
+
+  .project-year {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: #bbb;
+    margin-bottom: 6px;
+  }
+
+  .project-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 17px;
+    font-weight: 700;
+    margin-bottom: 4px;
+    line-height: 1.2;
+    color: #111;
+  }
+
+  .project-course {
+    font-size: 11px;
+    color: #aaa;
+    margin-bottom: 10px;
+  }
+
+  .project-desc {
+    font-size: 13px;
+    line-height: 1.7;
+    color: #555;
+    margin-bottom: 12px;
+  }
+
+  .tags { display: flex; flex-wrap: wrap; gap: 5px; }
+
+  .tag {
+    font-size: 11px;
+    font-weight: 500;
+    padding: 3px 9px;
+    border-radius: 100px;
+    background: #f3f3f0;
+    color: #666;
+    border: 1px solid #e8e6df;
+  }
+
+  .tag-blue { background: #E6F1FB; color: #185FA5; border-color: #B5D4F4; }
+  .tag-teal { background: #E1F5EE; color: #0F6E56; border-color: #9FE1CB; }
+  .tag-coral { background: #FAECE7; color: #993C1D; border-color: #F5C4B3; }
+
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 2.5rem;
+  }
+
+  .panel {
+    background: #fff;
+    border: 1px solid #e8e6df;
+    border-radius: 12px;
+    padding: 1.25rem;
+  }
+
+  .skill-group { margin-bottom: 12px; }
+  .skill-group:last-child { margin-bottom: 0; }
+
+  .skill-group-label {
+    font-size: 11px;
+    font-weight: 500;
+    color: #aaa;
+    margin-bottom: 7px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .edu-entry {
+    margin-bottom: 12px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #f0efea;
+  }
+
+  .edu-entry:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+
+  .edu-degree { font-size: 14px; font-weight: 500; margin-bottom: 2px; color: #111; }
+  .edu-school { font-size: 13px; color: #666; margin-bottom: 2px; }
+  .edu-year { font-size: 12px; color: #aaa; }
+
+  .cert-block {
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid #f0efea;
+  }
+
+  .footer {
+    text-align: center;
+    padding-top: 2rem;
+    border-top: 1px solid #e8e6df;
+    font-size: 12px;
+    color: #ccc;
+  }
+
+  @media (max-width: 700px) {
+    .page { padding: 2rem 1.25rem; }
+    .projects-grid { grid-template-columns: 1fr; }
+    .two-col { grid-template-columns: 1fr; }
+    .hero-name { font-size: 30px; }
+  }
+
+  @media print {
+    body { background: white; }
+    .page { box-shadow: none; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="hero">
+    <div>
+      <div class="hero-name">Mkhuseli Richard<br>Mzondeki</div>
+      <div class="hero-title">Aspiring Business · Data · Systems Analyst</div>
+    </div>
+    <div class="avatar">MRM</div>
+  </div>
+
+  <div class="contact-row">
+    <span>Johannesburg, South Africa</span>
+    <span class="sep">·</span>
+    <a href="mailto:mkhuseli.mzondeki@gmail.com">mkhuseli.mzondeki@gmail.com</a>
+    <span class="sep">·</span>
+    <span>066 538 4152</span>
+    <span class="sep">·</span>
+    <a href="https://linkedin.com/in/mkhuseli-mzondeki" target="_blank">linkedin.com/in/mkhuseli-mzondeki</a>
+  </div>
+
+  <div class="summary-block">
+    Analytical Information Systems Honours student at the University of the Witwatersrand with hands-on experience in SQL-based data analysis, ETL pipeline development, business process analysis, and software testing. I translate business needs into data-driven solutions — with a long-term goal of becoming a Chief Information Officer.
+  </div>
+
+  <div class="section-label">Academic Projects</div>
+  <div class="projects-grid">
+
+    <div class="project-card card-blue">
+      <div class="project-year">2025</div>
+      <div class="project-title">BitBridge AI</div>
+      <div class="project-course">INFO3003A — Business Intelligence System</div>
+      <div class="project-desc">An AI-powered data assistant enabling businesses to analyse datasets through natural language queries. Served as Documentation Lead and Software Tester — planning and executing structured test cases covering functionality, usability, and data security, and tracking defects through to resolution.</div>
+      <div class="tags">
+        <span class="tag tag-blue">AI / NLP</span>
+        <span class="tag tag-blue">Software Testing</span>
+        <span class="tag tag-blue">Documentation</span>
+        <span class="tag tag-blue">Business Intelligence</span>
+      </div>
+    </div>
+
+    <div class="project-card card-teal">
+      <div class="project-year">2025</div>
+      <div class="project-title">Online Learning Integrity System</div>
+      <div class="project-course">BUSE3030A — Project Plan</div>
+      <div class="project-desc">Led a team project to develop a full implementation plan for an academic integrity system at Wits University. Delivered a work breakdown structure, communication plan, and risk register. Conducted stakeholder analysis and coordinated all team meetings for a cohesive final submission.</div>
+      <div class="tags">
+        <span class="tag tag-teal">Project Management</span>
+        <span class="tag tag-teal">Stakeholder Analysis</span>
+        <span class="tag tag-teal">Risk Management</span>
+        <span class="tag tag-teal">Team Lead</span>
+      </div>
+    </div>
+
+    <div class="project-card card-coral">
+      <div class="project-year">2024</div>
+      <div class="project-title">VenueBookd</div>
+      <div class="project-course">INFO2001A — Web-Based Venue Booking System</div>
+      <div class="project-desc">A C# web application digitising venue booking for Wits University. Contributed as Documentation Lead and front-end developer, building user-facing forms and interfaces for students and administrators to manage bookings seamlessly.</div>
+      <div class="tags">
+        <span class="tag tag-coral">C#</span>
+        <span class="tag tag-coral">Front-End Dev</span>
+        <span class="tag tag-coral">Documentation</span>
+        <span class="tag tag-coral">Web Application</span>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="two-col">
+    <div class="panel">
+      <div class="section-label">Skills</div>
+      <div class="skill-group">
+        <div class="skill-group-label">Technical</div>
+        <div class="tags">
+          <span class="tag">SQL / T-SQL</span>
+          <span class="tag">ETL Development</span>
+          <span class="tag">MS SQL Server</span>
+          <span class="tag">Python</span>
+          <span class="tag">C#</span>
+          <span class="tag">MS Excel</span>
+          <span class="tag">MS Access</span>
+          <span class="tag">System Testing</span>
+          <span class="tag">Business Analysis</span>
+          <span class="tag">Requirements Gathering</span>
+        </div>
+      </div>
+      <div class="skill-group" style="margin-top: 12px;">
+        <div class="skill-group-label">Business & Soft Skills</div>
+        <div class="tags">
+          <span class="tag">Stakeholder Engagement</span>
+          <span class="tag">Analytical Thinking</span>
+          <span class="tag">Leadership</span>
+          <span class="tag">Public Speaking</span>
+          <span class="tag">Communication</span>
+        </div>
+      </div>
+      <div class="skill-group" style="margin-top: 12px;">
+        <div class="skill-group-label">Languages</div>
+        <div class="tags">
+          <span class="tag">English (Fluent)</span>
+          <span class="tag">Setswana / Sesotho</span>
+          <span class="tag">IsiZulu</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="section-label">Education</div>
+      <div class="edu-entry">
+        <div class="edu-degree">BCom Honours — Information Systems</div>
+        <div class="edu-school">University of the Witwatersrand</div>
+        <div class="edu-year">2026 – Present</div>
+      </div>
+      <div class="edu-entry">
+        <div class="edu-degree">BCom — Information Systems & Management</div>
+        <div class="edu-school">University of the Witwatersrand</div>
+        <div class="edu-year">2023 – 2025 · Class Rep Award · Role Model Award</div>
+      </div>
+      <div class="edu-entry">
+        <div class="edu-degree">National Senior Certificate</div>
+        <div class="edu-school">National School of Arts</div>
+        <div class="edu-year">2018 – 2022 · Academic Colours · UN Debate · Chess</div>
+      </div>
+      <div class="cert-block">
+        <div class="edu-degree" style="font-size: 13px;">Certification in Progress</div>
+        <div class="edu-school">Microsoft Certified: Azure Data Fundamentals</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">Mkhuseli Richard Mzondeki · Portfolio 2026</div>
+
+</div>
+</body>
+</html>
